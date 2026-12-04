@@ -13,7 +13,6 @@ on:
       - '**.md'
       - 'docs/**'
       - 'LICENSE'
-      - '.github/dependabot.yml'
   # Nightly full matrix (all Node versions + macOS) so the cross-version and
   # darwin coverage still runs daily even though PRs no longer pay for it.
   schedule:
