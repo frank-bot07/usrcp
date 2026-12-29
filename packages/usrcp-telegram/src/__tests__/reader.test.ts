@@ -186,14 +186,15 @@ describe("mention detection logic", () => {
     chatType: "private" | "group" | "supergroup" | "channel",
     text: string,
     entities: Array<{ type: string; offset: number; length: number; user?: { id: number } }>,
-    replyToFromId?: number
+    replyToFromId?: number,
+    botUsername: string | null = BOT_USERNAME
   ): boolean {
     if (chatType === "private") return true;
 
     for (const e of entities) {
       if (e.type === "mention") {
         const mentioned = text.slice(e.offset, e.offset + e.length);
-        if (mentioned === `@${BOT_USERNAME}`) return true;
+        if (botUsername && mentioned === `@${botUsername}`) return true;
       }
       if (e.type === "text_mention" && e.user?.id === BOT_ID) return true;
     }
@@ -239,5 +240,14 @@ describe("mention detection logic", () => {
     const text = "@some_other_bot hello";
     const entities = [{ type: "mention", offset: 0, length: 15 }];
     expect(shouldReply("supergroup", text, entities)).toBe(false);
+  });
+
+  it("without a bot username, @mentions never trigger but text_mention still does", () => {
+    for (const text of ["@undefined hi", "@null hi", "@ hi"]) {
+      const mention = [{ type: "mention", offset: 0, length: text.indexOf(" ") }];
+      expect(shouldReply("supergroup", text, mention, undefined, null)).toBe(false);
+    }
+    const textMention = [{ type: "text_mention", offset: 0, length: 4, user: { id: BOT_ID } }];
+    expect(shouldReply("supergroup", "hey you", textMention, undefined, null)).toBe(true);
   });
 });
