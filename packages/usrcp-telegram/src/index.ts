@@ -123,11 +123,12 @@ function toCaptureMessage(ctx: Context): CaptureMessage {
  *
  * Trigger conditions (checked in order):
  *   1. DM (chat.type === "private") — always reply
- *   2. @username text mention (entity type "mention", text matches bot's username)
+ *   2. @username text mention (entity type "mention", text matches bot's username);
+ *      skipped when Telegram reports no username, so "@undefined" never matches
  *   3. Clickable user mention with no username (entity type "text_mention", user.id === botInfo.id)
  *   4. The message is a reply to a message sent by the bot
  */
-function shouldReply(ctx: Context, botId: number, botUsername: string): boolean {
+function shouldReply(ctx: Context, botId: number, botUsername: string | undefined): boolean {
   const msg = ctx.message!;
   const chat = ctx.chat!;
 
@@ -139,7 +140,7 @@ function shouldReply(ctx: Context, botId: number, botUsername: string): boolean 
   for (const e of entities) {
     if (e.type === "mention") {
       const mentioned = text.slice(e.offset, e.offset + e.length);
-      if (mentioned === `@${botUsername}`) return true;
+      if (botUsername && mentioned === `@${botUsername}`) return true;
     }
     if (e.type === "text_mention" && e.user?.id === botId) return true;
   }
