@@ -54,7 +54,7 @@
   "devDependencies": {
     "@types/node": "26.6.12",
     "@types/qrcode-terminal": "^0.12.2",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "vitest": "4.1.12"
   },
   "repository": {
