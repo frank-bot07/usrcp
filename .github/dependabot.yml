@@ -32,6 +32,18 @@ updates:
           - "@vitest/*"
         update-types:
           - "major"
+      # Same for TypeScript and better-sqlite3 majors: one PR each across
+      # every package instead of one PR per package.
+      typescript-major:
+        patterns:
+          - "typescript"
+        update-types:
+          - "major"
+      better-sqlite3-major:
+        patterns:
+          - "better-sqlite3"
+        update-types:
+          - "major"
 
   # GitHub Actions used by the workflows (checkout, setup-node, etc.).
   - package-ecosystem: "github-actions"
