@@ -1,7 +1,7 @@
 {
   "name": "usrcp-imessage",
   "version": "0.2.8",
-  "description": "iMessage capture+reader adapter for USRCP \u2014 macOS-only, shells out to steipete/imsg for chat.db access",
+  "description": "iMessage capture+reader adapter for USRCP — macOS-only, shells out to steipete/imsg for chat.db access",
   "main": "dist/index.js",
   "os": [
     "darwin"
@@ -44,7 +44,7 @@
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.0",
     "@types/node": "26.6.12",
-    "better-sqlite3": "12.10.0",
+    "better-sqlite3": "13.2.0",
     "typescript": "7.1.2",
     "vitest": "4.1.12"
   },

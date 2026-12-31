@@ -1,7 +1,7 @@
 {
   "name": "usrcp-telegram",
   "version": "0.2.8",
-  "description": "Telegram capture+reader adapter for USRCP \u2014 vision-proof cross-channel memory",
+  "description": "Telegram capture+reader adapter for USRCP — vision-proof cross-channel memory",
   "main": "dist/index.js",
   "files": [
     "dist/**/*.js",
@@ -41,7 +41,7 @@
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.0",
     "@types/node": "26.6.12",
-    "better-sqlite3": "12.10.0",
+    "better-sqlite3": "13.2.0",
     "typescript": "7.1.2",
     "vitest": "4.1.12"
   },
